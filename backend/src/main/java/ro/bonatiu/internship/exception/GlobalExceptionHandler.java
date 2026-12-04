@@ -1,5 +1,6 @@
 package ro.bonatiu.internship.exception;
 
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -30,5 +31,12 @@ public class GlobalExceptionHandler {
     @ResponseStatus(HttpStatus.CONFLICT) // 409
     public Map<String, String> handleConflict(IllegalStateException ex) {
         return Map.of("error", ex.getMessage());
+    }
+
+    // Ex: ștergi o companie care încă are joburi -> baza de date refuză (cheie străină)
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    @ResponseStatus(HttpStatus.CONFLICT) // 409
+    public Map<String, String> handleIntegrity(DataIntegrityViolationException ex) {
+        return Map.of("error", "Operația încalcă o regulă a bazei de date (ex: elementul e folosit în alt tabel)");
     }
 }
