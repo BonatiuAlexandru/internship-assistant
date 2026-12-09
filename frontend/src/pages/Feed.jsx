@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import JobCard from '../components/JobCard'
 
-export default function Feed() {
+export default function Feed({ onOpenJob }) {
   const [matches, setMatches] = useState([])
   const [search, setSearch] = useState('')
   const [onlyRemote, setOnlyRemote] = useState(false)
@@ -40,7 +40,12 @@ export default function Feed() {
 
       <div className="mt-6 grid gap-4 max-w-2xl">
         {visible.map((m) => (
-          <JobCard key={m.job.id} job={m.job} matchPercent={m.matchPercent} />
+          <JobCard
+            key={m.job.id}
+            job={m.job}
+            matchPercent={m.matchPercent}
+            onClick={() => onOpenJob(m.job.id)}
+          />
         ))}
       </div>
     </div>

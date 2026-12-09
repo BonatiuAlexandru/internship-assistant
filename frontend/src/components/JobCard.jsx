@@ -1,6 +1,12 @@
-export default function JobCard({ job, matchPercent }) {
+export default function JobCard({ job, matchPercent, onClick }) {
   return (
-    <div className="bg-white rounded-xl shadow p-5 flex items-start justify-between">
+    <div
+      onClick={onClick}
+      className={
+        'bg-white rounded-xl shadow p-5 flex items-start justify-between ' +
+        (onClick ? 'cursor-pointer hover:shadow-md' : '')
+      }
+    >
       <div>
         <h2 className="text-lg font-semibold text-slate-900">{job.title}</h2>
         <p className="text-slate-600">
