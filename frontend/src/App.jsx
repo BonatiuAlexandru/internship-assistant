@@ -1,48 +1,38 @@
-import { useEffect, useState } from 'react'
-import JobCard from './components/JobCard'
+import { useState } from 'react'
+import Feed from './pages/Feed'
+import Applications from './pages/Applications'
+
+const TABS = [
+  { key: 'feed', label: 'Pentru tine' },
+  { key: 'applications', label: 'Aplicațiile mele' },
+]
 
 export default function App() {
-  const [matches, setMatches] = useState([])
-  const [search, setSearch] = useState('')
-  const [onlyRemote, setOnlyRemote] = useState(false)
-
-  useEffect(() => {
-    fetch('http://localhost:8080/api/users/1/matches')
-      .then((response) => response.json())
-      .then((data) => setMatches(data))
-  }, [])
-
-  const visible = matches.filter((m) => {
-    const text = (m.job.title + ' ' + m.job.companyName).toLowerCase()
-    return text.includes(search.toLowerCase()) && (!onlyRemote || m.job.remote)
-  })
+  const [page, setPage] = useState('feed')
 
   return (
-    <div className="min-h-screen bg-slate-50 p-8">
-      <h1 className="text-2xl font-bold text-slate-900">Pentru tine</h1>
-
-      <div className="mt-6 flex items-center gap-4 max-w-2xl">
-        <input
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          placeholder="Caută după titlu sau firmă"
-          className="flex-1 rounded-lg border border-slate-300 bg-white px-4 py-2"
-        />
-        <label className="flex items-center gap-2 text-slate-700">
-          <input
-            type="checkbox"
-            checked={onlyRemote}
-            onChange={(e) => setOnlyRemote(e.target.checked)}
-          />
-          Doar remote
-        </label>
-      </div>
-
-      <div className="mt-6 grid gap-4 max-w-2xl">
-        {visible.map((m) => (
-          <JobCard key={m.job.id} job={m.job} matchPercent={m.matchPercent} />
+    <div className="min-h-screen bg-slate-50">
+      <nav className="bg-white shadow px-8 py-3 flex gap-2">
+        {TABS.map((tab) => (
+          <button
+            key={tab.key}
+            onClick={() => setPage(tab.key)}
+            className={
+              'px-4 py-2 rounded-lg font-medium ' +
+              (page === tab.key
+                ? 'bg-indigo-600 text-white'
+                : 'text-slate-700 hover:bg-slate-100')
+            }
+          >
+            {tab.label}
+          </button>
         ))}
-      </div>
+      </nav>
+
+      <main className="p-8">
+        {page === 'feed' && <Feed />}
+        {page === 'applications' && <Applications />}
+      </main>
     </div>
   )
 }
