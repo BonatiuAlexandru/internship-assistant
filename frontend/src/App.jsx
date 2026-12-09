@@ -1,11 +1,13 @@
 import { useState } from 'react'
 import Feed from './pages/Feed'
 import Applications from './pages/Applications'
+import AddJob from './pages/AddJob'
 import NotificationBell from './components/NotificationBell'
 
 const TABS = [
   { key: 'feed', label: 'Pentru tine' },
   { key: 'applications', label: 'Aplicațiile mele' },
+  { key: 'add', label: 'Adaugă anunț' },
 ]
 
 export default function App() {
@@ -37,6 +39,7 @@ export default function App() {
       <main className="p-8">
         {page === 'feed' && <Feed />}
         {page === 'applications' && <Applications />}
+        {page === 'add' && <AddJob />}
       </main>
     </div>
   )
