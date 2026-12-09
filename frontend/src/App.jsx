@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import Feed from './pages/Feed'
 import Applications from './pages/Applications'
+import NotificationBell from './components/NotificationBell'
 
 const TABS = [
   { key: 'feed', label: 'Pentru tine' },
@@ -12,7 +13,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-slate-50">
-      <nav className="bg-white shadow px-8 py-3 flex gap-2">
+      <nav className="flex items-center gap-2 bg-white px-8 py-3 shadow">
         {TABS.map((tab) => (
           <button
             key={tab.key}
@@ -27,6 +28,10 @@ export default function App() {
             {tab.label}
           </button>
         ))}
+
+        <div className="ml-auto">
+          <NotificationBell />
+        </div>
       </nav>
 
       <main className="p-8">
